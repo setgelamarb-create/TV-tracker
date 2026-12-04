@@ -44,6 +44,9 @@ const GENRES = [
 ];
 
 function getTodayISO(): string {
+  if (typeof window === "undefined") {
+    return "2026-12-04";
+  }
   const now = new Date();
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, "0");
