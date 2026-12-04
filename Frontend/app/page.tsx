@@ -72,10 +72,17 @@ export default function Home() {
   const [filterGenre, setFilterGenre] = useState("all");
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState<"all" | "calendar" | "stats">("all");
-  const [calendarMonth, setCalendarMonth] = useState(() => {
+  const [calendarMonth, setCalendarMonth] = useState<{ year: number; month: number }>({
+  year: 2026,
+  month: 11,
+});
+
+useEffect(() => {
+  queueMicrotask(() => {
     const now = new Date();
-    return { year: now.getFullYear(), month: now.getMonth() }; // 0-indexed month
+    setCalendarMonth({ year: now.getFullYear(), month: now.getMonth() });
   });
+}, []);
 
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
